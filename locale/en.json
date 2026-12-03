@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "USR IoT",
+    "description": "Read a 有人云 (USR IoT) account from the agent: list devices and gateways, inspect data points, read current values and history, and query alarms and gateway online history. Ships the query discipline and the field mapping that keep those reads cheap and correct.",
+    "detail": "docs/DETAIL.md"
+  }
+}

@@ -1,0 +1,64 @@
+# USR IoT (有人云) for DeepSeek Harness
+#
+# Two rows:
+#   1. usr-iot-mcp — the USR IoT MCP server as agent tools
+#   2. usr-iot     — bundled skills, optional tool-surface trimming,
+#                    and optional prompt conventions
+#
+# BEFORE FIRST USE, edit `args[0]` below so it points at this bundle's
+# `server/index.mjs` on your machine. The path shipped here matches the
+# author's checkout; yours will differ. An absolute path is required because
+# the MCP client starts the server from the harness working directory.
+#
+# CREDENTIALS. Every USR IoT account has its own appKey/appSecret; the API is
+# identical for all of them. Get yours from 有人云控制台 → 扩展功能 → 功能中心
+# → 二次开发. Two ways to supply them, in priority order:
+#
+#   1. `env` below — uncomment and fill in. Values here end up in this file,
+#      so keep it out of version control if you use this route.
+#   2. `credentials.json` next to this patch — create it from
+#      `credentials.example.json`. It is gitignored, which makes it the
+#      safer default.
+#
+# The MCP client scrubs ambient KEY/SECRET/TOKEN variables from the child
+# environment, so exporting USR_APP_KEY in your shell does NOT reach the
+# server. Use one of the two routes above.
+#
+# The server is plain Node ESM with no dependencies: nothing to install or
+# build before this row works.
+
+- insert:
+    - id: usr-iot-mcp
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        serverName: usriot
+        transport: stdio
+        # Absolute path to a Node executable. Replace if `node` is elsewhere.
+        command: 'C:\Program Files\nodejs\node.exe'
+        args:
+          # REPLACE THIS with the absolute path to this bundle's
+          # server/index.mjs.
+          - 'D:\AgentWorkSpace\CodingAgent\DSH_Plugin\usr-iot\server\index.mjs'
+        # Uncomment and fill in to pass credentials through the environment.
+        # Leave commented to use credentials.json instead.
+        # env:
+        #   USR_APP_KEY: 'your-app-key'
+        #   USR_APP_SECRET: 'your-app-secret'
+        # Keep the harness booting when credentials are absent or the account
+        # has no 二次开发 permission: it gets no USR tools, not a dead host.
+        failOnStartupError: false
+        toolCallTimeoutMs: 120000
+        reconnect:
+          enabled: true
+
+    - id: usr-iot
+      name: 'dsh-usr-iot-plugin'
+      config:
+        skills:
+          enabled: true
+        toolSurface:
+          mode: all
+          allow: []
+        prompt:
+          enabled: true
+          conventions: ''

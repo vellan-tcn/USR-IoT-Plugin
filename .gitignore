@@ -1,0 +1,18 @@
+node_modules/
+dist/
+bin/
+obj/
+*.log
+*.user
+*.suo
+.vs/
+.DS_Store
+Thumbs.db
+
+# Real credentials never enter version control. Use credentials.example.json.
+credentials.json
+
+# local scratch
+*.local
+_tools/
+_probe/

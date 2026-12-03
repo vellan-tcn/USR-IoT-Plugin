@@ -1,0 +1,17 @@
+<svg width="36" height="36" viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="USR IoT">
+  <title>USR IoT</title>
+  <!-- Telemetry mark: a device node broadcasting to three signal arcs.
+       Reads as "a sensor reporting to the cloud" at 36px. -->
+  <!-- device body -->
+  <rect x="5" y="17" width="10" height="12" rx="1.5" fill="none" stroke="#1f3a5f" stroke-width="2"/>
+  <!-- antenna stem -->
+  <line x1="10" y1="17" x2="10" y2="11" stroke="#1f3a5f" stroke-width="2" stroke-linecap="round"/>
+  <!-- signal arcs, widening from the antenna tip -->
+  <g fill="none" stroke="#c2410c" stroke-width="2" stroke-linecap="round">
+    <path d="M13.5 13 A5 5 0 0 1 13.5 9"/>
+    <path d="M17 15 A9.5 9.5 0 0 0 17 7"/>
+    <path d="M20.5 17 A14 14 0 0 0 20.5 5"/>
+  </g>
+  <!-- status dot on the device face -->
+  <circle cx="10" cy="23" r="1.8" fill="#c2410c"/>
+</svg>

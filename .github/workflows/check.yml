@@ -1,0 +1,43 @@
+name: check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Unit tests
+        run: node --test test/*.test.mjs
+
+      - name: Patch structure
+        run: node scripts/check-patch.mjs
+
+      - name: Display metadata and detail document
+        run: node scripts/check-display.mjs
+
+      - name: Icon renders at the size the plugin list draws
+        run: node scripts/check-icon.mjs
+
+      - name: Server modules and tool catalog
+        run: node scripts/check-server.mjs
+
+      - name: No credentials committed
+        run: |
+          if [ -f credentials.json ]; then
+            echo "credentials.json must not be committed"
+            exit 1
+          fi
+          if git grep -nE '(appKey|appSecret)["'"'"']?\s*:\s*["'"'"'][A-Za-z0-9]{16,}' -- .; then
+            echo "a real-looking credential is committed"
+            exit 1
+          fi

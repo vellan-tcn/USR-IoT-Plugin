@@ -1,0 +1,45 @@
+# NOTICE
+
+## Origin
+
+`server/` is a rewrite of the `usr-iot-plugin` that lives in the author's
+private `AC-Energy-Monitor` workspace, used and redistributed here under the
+MIT License.
+
+What this repository adds on top of that source:
+
+- the DeepSeek Harness bundle manifest and Cordis patch (`package.json`,
+  `cordis.patch.yml`, `index.js`), which wire the server up as agent tools;
+- a hand-written MCP protocol layer (`server/index.mjs`), so the bundle needs
+  no SDK dependency and no build step;
+- the `usr-iot-ops` and `usr-iot-query` skills, which encode query discipline
+  and the field-mapping rules;
+- display metadata, icon, and documentation.
+
+What it changes in the derived source:
+
+- TypeScript is converted to plain ESM (`.ts` → `.mjs`); types are dropped
+  rather than rewritten, since nothing here consumes them.
+- Credential loading gained a `credentials.json` route alongside the
+  environment, because the DSH MCP client scrubs ambient `*SECRET*` variables
+  and an environment-only design would not work.
+- A hard-coded `USR_APP_KEY` requirement became a typed error with a hint, so a
+  credential-less machine reports a readable message instead of a stack trace.
+- No functional logic was altered beyond those points.
+
+## No credentials in this repository
+
+This repository contains no appKey, appSecret, device serial, or account
+identifier. `credentials.example.json` ships with empty strings, and
+`credentials.json` is gitignored.
+
+## Trademarks
+
+有人云, USR IoT, and USR are trademarks of 有人物联网 (USR IOT). This project is
+not affiliated with, endorsed by, or sponsored by them. A USR IoT account and
+its 二次开发 permission must be obtained separately.
+
+## Not bundled
+
+This repository does not contain any USR IOT SDK, firmware, or documentation.
+Those come from your own account.
