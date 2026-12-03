@@ -28,7 +28,7 @@
 
 ```yaml
         args:
-          - 'D:\AgentWorkSpace\CodingAgent\DSH_Plugin\usr-iot\server\index.mjs'
+          - 'D:\path\to\usr-iot\server\index.mjs'
 ```
 
 **2. 配好你的凭证。** 每个有人云账号的 appKey/appSecret 都不一样，API 用法是同一套。

@@ -31,7 +31,7 @@ MCP client starts the server from the harness working directory.
 
 ```yaml
         args:
-          - 'D:\AgentWorkSpace\CodingAgent\DSH_Plugin\usr-iot\server\index.mjs'
+          - 'D:\path\to\usr-iot\server\index.mjs'
 ```
 
 **2. Supply your credentials.** Every USR IoT account has its own

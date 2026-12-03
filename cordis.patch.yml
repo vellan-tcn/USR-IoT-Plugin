@@ -38,7 +38,7 @@
         args:
           # REPLACE THIS with the absolute path to this bundle's
           # server/index.mjs.
-          - 'D:\AgentWorkSpace\CodingAgent\DSH_Plugin\usr-iot\server\index.mjs'
+          - 'D:\天纳项目\AgentWorkSpace\CodingAgent\DSH_Plugin\usr-iot\server\index.mjs'
         # Uncomment and fill in to pass credentials through the environment.
         # Leave commented to use credentials.json instead.
         # env:
